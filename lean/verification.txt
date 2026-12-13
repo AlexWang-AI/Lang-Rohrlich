@@ -1,0 +1,60 @@
+Lean (version 4.33.0, x86_64-w64-windows-gnu, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release)
+Mathlib db584cd6d46c92f209a44c0f1c829460d327499d
+Dependency resolution used a local cache matching the nine pinned revisions.
+Reproduction command: lake env lean -DwarningAsError=true LRBridge.lean
+
+LangRohrlich.matrix_iff {n : ℕ} [NeZero n] (hn : 2 < n) (ho : OddSpan n) (I : Fin (target n) → Grid n)
+  (hr : PowerRelations I) (M : Matrix (Grid n) (Grid n) ℂ) {ζ : ℂ} (hζ : IsPrimitiveRoot ζ n) (hM : IsUnit M.det)
+  (hlines : AlgebraicLines M) (hrow : PeriodRow M ζ) (dG : ℕ) (hgroup : dG = charRank n) :
+  Algebra.trdeg Qbar ↥(gridField n) = ↑(target n) ↔ ↑dG ≤ Algebra.trdeg Qbar ↥(entries M⁻¹)
+LangRohrlich.conditional_full_grid {n : ℕ} [NeZero n] (hn : 2 < n) (ho : OddSpan n) (I : Fin (target n) → Grid n)
+  (hr : PowerRelations I) (M : Matrix (Grid n) (Grid n) ℂ) {ζ : ℂ} (hζ : IsPrimitiveRoot ζ n) (hM : IsUnit M.det)
+  (hlines : AlgebraicLines M) (hrow : PeriodRow M ζ) (dG : ℕ) (hgroup : dG = charRank n)
+  (hP73 : ↑dG ≤ Algebra.trdeg Qbar ↥(entries M⁻¹)) :
+  Algebra.trdeg Qbar ↥(gridField n) = ↑(1 + n.totient / 2) ∧ AlgebraicIndependent Qbar fun i => Z (I i)
+'LangRohrlich.arg_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LangRohrlich.gamma_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LangRohrlich.dirichlet_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LangRohrlich.dirichlet_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LangRohrlich.rowPoly_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LangRohrlich.rowPoly_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LangRohrlich.normalized_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LangRohrlich.dirichlet_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LangRohrlich.Z_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LangRohrlich.rowPoly_coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LangRohrlich.rational_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LangRohrlich.cycle_differences' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LangRohrlich.weight_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LangRohrlich.weight_opposite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LangRohrlich.weightMap_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LangRohrlich.paired' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LangRohrlich.ones_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LangRohrlich.neg_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LangRohrlich.charRank_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LangRohrlich.kernel_saturated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LangRohrlich.separate_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LangRohrlich.laurent_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LangRohrlich.entry_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LangRohrlich.inv_entries_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LangRohrlich.inv_entries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LangRohrlich.column_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LangRohrlich.entries_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LangRohrlich.arg_opposite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LangRohrlich.pi_from_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LangRohrlich.sin_algebraic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LangRohrlich.trdeg_le_closure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LangRohrlich.grid_trdeg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LangRohrlich.gen_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LangRohrlich.power_to_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LangRohrlich.upper_from_relations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LangRohrlich.indep_of_gen_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LangRohrlich.factor_from_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LangRohrlich.periodField_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LangRohrlich.matrix_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LangRohrlich.conditional_full_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LangRohrlich.six_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LangRohrlich.bit_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LangRohrlich.bit_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LangRohrlich.rank_budget_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+exit code 0

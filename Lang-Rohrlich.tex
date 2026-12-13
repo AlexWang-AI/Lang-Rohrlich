@@ -1,0 +1,884 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[a4paper,textwidth=154mm,textheight=231mm,centering,headsep=7mm]{geometry}
+\usepackage{xcolor}
+\definecolor{linkink}{HTML}{155466}
+\usepackage[colorlinks=true,linkcolor=linkink,citecolor=linkink,urlcolor=linkink,
+  pdfdisplaydoctitle=true,bookmarksnumbered=true]{hyperref}
+\usepackage{bookmark}
+\hypersetup{pdftitle={A Fermat period matrix for the Lang--Rohrlich conjecture},
+  pdfauthor={Ziqian Wang},
+  pdfkeywords={Gamma values, Fermat hypersurfaces, period matrices, algebraic monodromy}}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\kbar}{\overline{\mathbb Q}}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dR}{\mathrm{dR}}
+\newcommand{\et}{\mathrm{\acute et}}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\LiN}{\mathcal L_N}
+\newcommand{\OAIlink}[2]{\href{https://raw.githubusercontent.com/openai/math/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf\#page=#1}{#2}}
+\setlength{\emergencystretch}{1.4em}
+\allowdisplaybreaks[1]
+\raggedbottom
+\clubpenalty=8000
+\widowpenalty=8000
+\displaywidowpenalty=8000
+\title[Fermat periods and the Lang--Rohrlich conjecture]{A Fermat period matrix\\ for the Lang--Rohrlich conjecture}
+\author{Ziqian Wang}
+\thanks{Xiamen University. \quad ORCID \href{https://orcid.org/0009-0008-0082-2502}{0009-0008-0082-2502}.}
+\thanks{\textit{Email.} \href{mailto:37520232205033@stu.xmu.edu.cn}{\texttt{37520232205033@stu.xmu.edu.cn}},
+ \href{mailto:480267967@qq.com}{\texttt{480267967@qq.com}}.}
+\date{December 13, 2026}
+\keywords{Gamma values, Fermat hypersurfaces, Jacobi sums, algebraic monodromy}
+
+\begin{document}
+\begin{abstract}
+For each integer $N>2$, we construct a summand of rank $N-1$ in the
+middle cohomology of a single Fermat hypersurface. In a rational de
+Rham basis, one integral Betti functional gives the periods
+$\Gamma(a/N)^N$ for every $1\leq a<N$, including the imprimitive
+indices. We compute the connected $2$-adic monodromy group of this
+summand. It is a torus of dimension $1+\varphi(N)/2$, and a power of
+Frobenius at any split prime generates a Zariski dense subgroup. We
+show that the Lang--Rohrlich conjecture at level $N$ is equivalent
+to the period dimension bound for this one summand. Assuming the
+period orbit theorem of OpenAI, we obtain the conjecture for all
+denominators and describe the ideal of algebraic relations by an
+explicit lattice of weights. A Lean 4 formalization verifies the
+scalar normalization, the character rank calculation, and the
+algebraic passage from the period bound to the transcendence degree
+formula.
+\end{abstract}
+\maketitle
+
+\section{The conjecture and the reduction}\label{sec:intro}
+
+The functional equations of the Gamma function give many algebraic
+relations among its values at rational arguments. The conjecture of
+Lang and Rohrlich predicts that these account for all such relations
+over $\kbar$. We use the transcendence degree formulation of
+Anderson, Brownawell and Papanikolas \cite[\S1.4.3, pp.~242--243]{ABP}.
+
+Fix an integer $N>2$. Write $U_N=(\Z/N\Z)^\times$ and set
+\[
+  \gamma_a=\Gamma(a/N),\qquad Z_a=\gamma_a^N\quad(1\leq a<N),
+  \qquad r_N=1+\frac{\varphi(N)}{2}.
+\]
+With $\kbar$ the algebraic closure of $\Q$ in $\C$, the assertion
+at level $N$ is
+\begin{equation*}\tag{$\mathrm{LR}_N$}\label{eq:LR}
+   \trdeg_{\kbar} K_N=r_N,\qquad
+   K_N=\kbar(\pi,\gamma_1,\ldots,\gamma_{N-1}).
+\end{equation*}
+Every divisor $d>1$ of $N$ occurs as a reduced denominator.
+For example, at level $14$ the entry with $a=2$ is $\Gamma(1/7)$.
+This feature is essential to the character calculation in
+Section~\ref{sec:weights}.
+
+For $b\not\equiv0\bmod N$, let $[b]_N\in\{1,\ldots,N-1\}$ represent $b$.
+For $u\in U_N$ put
+\begin{equation}\label{eq:weight}
+     h_a(u)=N-[ua]_N,\qquad
+     \wt(\gamma_a)=h_a/N,\qquad \wt(\pi)=\one ,
+\end{equation}
+where $\one$ is the constant function of value one. Extend $\wt$
+additively to Laurent monomials. Choose an index set $I$ for a
+$\Q$-basis of the span of the $h_a$.
+
+Deligne \cite[\S7]{Deligne} computes
+the eigenspaces, Frobenius actions and periods for general Fermat
+characters. Otsubo and Yamazaki \cite[Theorem~1.2]{OY} give a motivic
+interpretation of the Jacobi sum action. We take all $N+1$ affine
+exponents equal to $a$. Their sum is $a$ modulo $N$, hence nonzero
+for every $1\leq a<N$. The corresponding simplex integral has
+$\Gamma(a+a/N)$ in the denominator. The shift by the integer $a$
+leaves exactly $N$ copies of $\Gamma(a/N)$. A single polynomial
+in a coordinate rotation then normalizes the whole period row.
+
+\begin{thm}[The Fermat summand]\label{thm:reduction}
+Let $K=\Q(\mu_N)\subset\C$. The smooth projective hypersurface
+\[
+ X_N\subset\PP^{N+1}_K,\qquad
+          x_1^N+\cdots+x_{N+1}^N=x_0^N
+\]
+has a direct summand $V_N$ of rank $N-1$ in its middle cohomology
+with the following properties.
+\begin{enumerate}
+\item In a rational de Rham basis and a rational Betti basis its
+integration matrix is
+$M=B\diag(Z_1,\ldots,Z_{N-1})$ with $B\in\GL_{N-1}(K)$.
+One integral Betti functional reads off all the $Z_a$.
+\item The connected algebraic monodromy group $G_N$ of the
+$2$-adic realization over $K$ is the scalar extension of a
+$\Q$-torus $T_N$ of dimension $r_N$.
+\item Writing $c_N=M^{-1}$ for the Betti to de Rham comparison,
+we have
+\[
+   \eqref{eq:LR}\quad\Longleftrightarrow\quad
+   \trdeg_{\kbar}\kbar(c_N)\ \geq\ \dim G_N .
+\]
+Here $\kbar(c_N)$ is generated by the matrix entries.
+\end{enumerate}
+\end{thm}
+
+\begin{thm}[Lang--Rohrlich at all denominators]\label{thm:main}
+Assuming Theorem~7.3 of OpenAI \cite{OAI} for the summand $V_N$,
+we have \eqref{eq:LR}, and the numbers $Z_a$ for $a\in I$ are
+algebraically independent over $\kbar$. The transcendence degree
+of any finite family of Laurent monomials in $\pi$ and the
+$\gamma_a$ is the rational rank of its weights. The polynomial
+relations are generated by binomials between terms of equal weight,
+with the coefficients determined by the functional equations.
+
+Assuming these instances for all $N>2$ gives the conjecture for
+every finite set of rational arguments away from the poles.
+\end{thm}
+
+The same functions $h_a$ that describe the functional equations
+occur as valuations of the Frobenius eigenvalues. This identifies
+the character lattice of the connected group and makes the period
+bound in Theorem~\ref{thm:reduction} an equivalence. We prove the
+two theorems in Section~\ref{sec:proof}, after computing the
+relations, the periods and the arithmetic group.
+
+\section{Distribution relations and weights}\label{sec:weights}
+
+For $0\ne x\in N^{-1}\Z/\Z$ use its representative in $(0,1)$ and put
+\[
+ b_x(u)=\tfrac12-\{ux\},\qquad
+ g(x)=\frac{\Gamma(x)}{\sqrt\pi}.
+\]
+Then $h_a/N=\tfrac12\one+b_{a/N}$, and $b_x(-u)=-b_x(u)$.
+We write $[z]$ for the class of $z\in\C^\times$ in
+$\C^\times/\kbar^\times$, using additive notation. This group is a
+$\Q$-vector space. It is divisible, and if a positive integral
+power of $z$ is algebraic then $z$ is algebraic.
+
+\begin{lem}[Odd distribution]\label{lem:dist}
+Let $D_N$ be the rational vector space on symbols $s_x$ indexed by
+the nonzero classes in $N^{-1}\Z/\Z$, subject to
+\begin{equation}\label{eq:dist}
+ s_{-x}=-s_x,\qquad
+ s_{a/d}=\sum_{j=0}^{p-1}s_{(a+jd)/(pd)}
+ \quad\bigl(d>1,\ pd\mid N,\ (a,d)=1,\ p\text{ prime}\bigr).
+\end{equation}
+The map $s_x\mapsto b_x$ identifies $D_N$ with the space of
+odd functions $U_N\to\Q$. The map $s_x\mapsto[g(x)]$ is well defined
+on $D_N$.
+\end{lem}
+
+\begin{proof}
+Multiplication by a unit permutes the lifts of $x$ under multiplication
+by $p$ onto the lifts of $ux$. Summing their fractional parts gives
+the second relation for $b_x$. For $g$ the reflection and multiplication
+formulas \cite[(5.5.3), (5.5.6)]{DLMF} give
+\begin{equation}\label{eq:gamma}
+  g(x)g(1-x)=\frac{1}{\sin(\pi x)},\qquad
+  \frac{\prod_{j=0}^{p-1}g((x+j)/p)}{g(x)}
+        =2^{(p-1)/2}p^{1/2-x}.
+\end{equation}
+Both right-hand sides are positive real algebraic numbers for the
+arguments under consideration.
+
+Act on the symbols by $s_x\mapsto s_{ux}$ and on functions by
+$f(v)\mapsto f(uv)$. After extending scalars to $\C$, only odd
+characters of $U_N$ occur in the source. Fix such a character
+$\chi$, of conductor $f$, and write $\chi^*$ for its primitive
+character. At reduced denominator $d\mid N$ the symbols form a
+quotient of the regular representation of $U_d$, inflated to $U_N$.
+Indeed $U_N\to U_d$ is surjective by the Chinese remainder theorem.
+Thus the $\chi$-component at level $d$ is zero unless $f\mid d$,
+and in that case it is spanned by
+\[
+    H_d=\sum_{a\in U_d}\overline{\chi_d(a)}\,s_{a/d},
+\]
+where $\chi_d$ denotes the character induced by $\chi^*$.
+
+For $f\mid d$ and $pd\mid N$, multiply the distribution relation
+in \eqref{eq:dist} by $\overline{\chi_d(a)}$ and sum over $U_d$.
+If $p\mid d$, all lifts are units. If $p\nmid d$, exactly one lift
+has numerator divisible by $p$. Dividing that numerator by $p$
+gives the class $p^{-1}a\bmod d$. Hence
+\[
+ H_{pd}=
+ \begin{cases}
+    H_d,&p\mid d,\\
+    (1-\overline{\chi_d(p)})H_d,&p\nmid d.
+ \end{cases}
+\]
+In particular $H_f$ spans the entire component, even when the
+factor in the second line vanishes.
+
+The image of $H_f$ at $u=1$ is
+\[
+ \sum_{a\in U_f}\overline{\chi^*(a)}
+                    \left(\frac12-\frac af\right)
+      =L(0,\overline{\chi^*})\ne0 .
+\]
+The equality is the special value formula for a nonprincipal
+character. Nonvanishing follows from the primitive functional
+equation at $s=1$, oddness, and Dirichlet's nonvanishing theorem
+\cite[(25.15.5), (25.15.9), (25.15.10)]{DLMF}. The Gauss sum in
+that equation is nonzero, since otherwise the equation would give
+an identically zero $L$-function. Each odd character therefore
+occurs once and maps onto the corresponding line of functions.
+This proves the isomorphism over $\C$ and hence over $\Q$.
+\end{proof}
+
+\begin{prop}[Rank and upper bound]\label{prop:upper}
+The functions $h_a$ span a space of dimension $r_N$ over $\Q$.
+Two Laurent monomials of the same weight have algebraic ratio.
+The field $K_N$ is algebraic over $\kbar(Z_a:a\in I)$. In particular
+$\trdeg_{\kbar}K_N\leq r_N$.
+\end{prop}
+
+\begin{proof}
+The identity $h_a+h_{N-a}=N\one$ puts the constants in the span.
+Lemma~\ref{lem:dist} then identifies the span with the direct sum
+of the constants and the odd functions. The involution $u\mapsto-u$
+on $U_N$ has no fixed points, so the latter space has dimension
+$\varphi(N)/2$.
+
+If $\pi^k\prod_a\gamma_a^{m_a}$ has weight zero, the two components
+of its weight vanish separately, giving
+\[
+     k+\tfrac12\sum_a m_a=0,\qquad
+     \sum_a m_a b_{a/N}=0 .
+\]
+By Lemma~\ref{lem:dist}, the second equality implies
+$\sum_a m_a[g(a/N)]=0$. The first cancels the remaining power of
+$\pi$. This proves the ratio assertion. Finally, for any generator
+$y$ of $K_N$ in \eqref{eq:LR}, express its weight in the basis
+$(h_a)_{a\in I}$ and clear denominators. We obtain
+\begin{equation}\label{eq:powers}
+     y^d=c\prod_{a\in I}Z_a^{m_a}
+       \qquad(d\in\Z_{>0},\ m_a\in\Z,\ c\in\kbar^\times).
+\end{equation}
+This gives the field assertion.
+\end{proof}
+
+\begin{cor}\label{cor:power}
+The equality \eqref{eq:LR} is equivalent to algebraic independence
+of $(Z_a)_{a\in I}$ over $\kbar$. Under this equality, the
+transcendence degree of any finite family of Laurent monomials is
+the rank of its weights, and monomials with pairwise distinct
+weights are linearly independent over $\kbar$.
+\end{cor}
+
+\begin{proof}
+The equivalence follows from Proposition~\ref{prop:upper} and
+$|I|=r_N$. Choose a subfamily whose weights form a basis for the
+weights of the given family. The argument of \eqref{eq:powers} makes
+the remaining monomials algebraic over this subfamily. Extend the
+chosen weights to a basis of the full space by adding some $h_a$.
+The associated $r_N$ numbers generate a field over which $K_N$ is
+algebraic. Under \eqref{eq:LR} they are algebraically independent.
+
+For linear independence, take a common denominator $l$ for the
+coordinates of all the weights in the basis $(h_a)_{a\in I}$.
+Choose $R_a$ with $R_a^l=Z_a$. The $R_a$ are algebraically
+independent. By \eqref{eq:powers} applied to the monomials, each
+is an algebraic multiple of a Laurent monomial in the $R_a$.
+Distinct weights give distinct exponent vectors, so clearing
+negative powers proves linear independence.
+\end{proof}
+
+\subsection{The ideal of relations}\label{sec:ideal}
+Write $y=(\pi,\gamma_1,\ldots,\gamma_{N-1})$. Let $L$ be the kernel
+over $\Z$ of the matrix with columns $N\one,h_1,\ldots,h_{N-1}$.
+For a $\Z$-basis $\ell_1,\ldots,\ell_{N-r_N}$ of $L$, put
+$c_j=y^{\ell_j}$. Write $\ell=\ell^+-\ell^-$ for the componentwise
+positive and negative parts, and $X=(X_0,\ldots,X_{N-1})$.
+
+\begin{prop}\label{prop:ideal}
+The constants $c_j$ are computable from \eqref{eq:gamma} by
+arithmetic operations and positive real roots. Under \eqref{eq:LR}
+the vanishing ideal of $y$ in $\kbar[X]$ is
+\begin{equation}\label{eq:ideal}
+ \bigl(X^{\ell_j^+}-c_jX^{\ell_j^-}\mid 1\le j\le N-r_N\bigr)
+                  \mathbin{:}(X_0\cdots X_{N-1})^\infty .
+\end{equation}
+Equivalently, all equal-weight binomials with their numerical
+ratios generate this ideal in the polynomial ring.
+\end{prop}
+
+\begin{proof}
+For each basis vector, the odd part of its weight relation is a
+rational linear combination of \eqref{eq:dist}. Solve this finite
+linear system and clear denominators. Formula \eqref{eq:gamma}
+gives a positive integral power of $c_j$ explicitly. The constant
+part cancels the power of $\pi$, and positivity determines the root.
+
+In any polynomial vanishing at $y$, group its terms by weight.
+Corollary~\ref{cor:power} implies that each group vanishes separately.
+Fix one monomial $X^\beta$ in each group. Subtract the corresponding
+multiples of $X^\alpha-y^{\alpha-\beta}X^\beta$ for the other
+monomials. The remaining coefficient of $X^\beta$ is zero.
+In the Laurent ring the basis equations $X^{\ell_j}=c_j$ imply
+$X^\ell=y^\ell$ for every $\ell\in L$, hence give all these
+binomials. Contracting to $\kbar[X]$ gives \eqref{eq:ideal}.
+\end{proof}
+
+\section{One hypersurface and one period row}\label{sec:fermat}
+
+\subsection{A rational projector}
+Set $s=N+1$ and $\zeta_N=\exp(2\pi i/N)$. Write $X=X_N$ and
+$Y=X\cap\{x_0\ne0\}$, with affine coordinates given by $x_0=1$.
+The group $A=\mu_N^s$ acts by multiplying the last $s$ coordinates.
+We use pullback on cohomology. For $1\le a<N$ put
+\[
+ \theta_a(\xi)=\prod_{j=1}^s\xi_j^a,\qquad
+ P_a=\frac{1}{N^s}\sum_{\xi\in A}\theta_a(\xi)^{-1}\xi^* .
+\]
+The $P_a$ are pairwise orthogonal idempotents over $K$.
+The automorphism $\sigma_u\colon\zeta_N\mapsto\zeta_N^u$ acting on
+the coefficients of the group algebra sends $P_a$ to $P_{[ua]_N}$.
+Consequently
+\begin{equation}\label{eq:V}
+       P=\sum_{a=1}^{N-1}P_a\in\Q[A],\qquad
+       V_N=P H^N(X).
+\end{equation}
+Write $V_B,V_{\dR},V_2$ for its Betti, algebraic de Rham and
+$2$-adic \'etale realizations. All automorphisms in $A$ are defined
+over $K$. In the \'etale realization we use a fixed embedding
+$K\hookrightarrow\overline{\Q}_2$ to label the individual lines.
+
+\begin{lem}\label{lem:dim}
+For every $a$, restriction identifies $P_a H^N(X)$ with $P_a H^N(Y)$,
+and this space has dimension one after scalar extension.
+In particular $V_N$ has rank $N-1$.
+\end{lem}
+
+\begin{proof}
+The diagonal subgroup of $A$ acts trivially on $X\setminus Y$.
+Its character on the chosen summand is $\xi\mapsto\xi^{sa}=\xi^a$,
+which is nontrivial. The Gysin sequence for the smooth hyperplane
+section $X\setminus Y$ gives the restriction isomorphism. By weak
+Lefschetz and duality the cohomology of $X$ outside degree $N$
+is generated by hyperplane classes and hence has trivial $A$-action.
+
+Over $\C$ a rescaling of $x_0$ identifies our hypersurface with
+the Fermat model of \cite[Proposition~7.4]{Deligne}. The character
+tuple is $(-a,a,\ldots,a)$ modulo $N$, so all its entries are
+nonzero. We give a direct count of the multiplicity. Consider the
+open subset $Y^\circ$ of $Y$ on which no coordinate vanishes. On the
+stratum with any prescribed nonempty set of zero coordinates a
+coordinate copy of $\mu_N$ acts trivially, whereas the restriction
+of $\theta_a$ to this copy is nontrivial. On the stratum at infinity we use the
+diagonal subgroup as above. By additivity, the $\theta_a$-part of
+the compactly supported Euler characteristic of $X$ comes entirely
+from $Y^\circ$.
+
+The map $t_j=x_j^N$ makes $Y^\circ$ a free $A$-cover of
+\[
+   S=\{(t_1,\ldots,t_s)\in(\C^\times)^s:\ t_1+\cdots+t_s=1\}.
+\]
+A finite cell decomposition of $S$ trivializing the cover on each
+open cell shows that its equivariant Euler characteristic upstairs
+is $\chi_c(S)$ times the regular representation. Inclusion--exclusion
+gives
+$\chi_c(S)=\sum_{j=0}^{s-1}(-1)^j\binom{s}{j}=(-1)^N$.
+The chosen character thus occurs once in degree $N$.
+Comparison transfers the calculation to the other realizations.
+\end{proof}
+
+\subsection{A simplex and its translates}
+Let
+\[
+ M\colon V_{\dR}\otimes_K\C\longrightarrow V_B\otimes_\Q\C
+\]
+be the integration isomorphism. Let $\Delta\subset Y(\C)$ be the
+real locus $x_j\ge0$, oriented on its interior by $t_1,\ldots,t_N$.
+This is a compact chain with corners. If $\rho_j$ multiplies $x_j$
+by $\zeta_N$, the chain
+\[
+             C=\prod_{j=1}^{s}(1-\rho_{j,*})\,\Delta
+\]
+is a closed integral cycle. Indeed, the operators commute, and
+$1-\rho_{j,*}$ kills the face $x_j=0$. Denote by $e$ the resulting
+functional on $V_B$. Integrality refers to the intersection of
+$V_B$ with the image of $H^N(X(\C),\Z)$ in rational cohomology.
+
+On $Y$ set
+\begin{equation}\label{eq:form}
+ \omega_a=\left(\prod_{j=1}^{N}x_j^{a-1}\right)x_s^{a-N}
+                  \,dx_1\wedge\cdots\wedge dx_N .
+\end{equation}
+Differentiating $\sum_jx_j^N=1$ permits any nonzero coordinate
+to replace $x_s$ in the denominator, with the corresponding
+change of sign and omitted differential. Thus $\omega_a$ is
+regular on $Y$. Its character is $\theta_a$. Lemma~\ref{lem:dim}
+gives a unique lift $\eta_a$ of its class to $P_a H^N_{\dR}(X/K)$.
+
+\begin{prop}\label{prop:period}
+For $x=a/N$ and $(x)_a=x(x+1)\cdots(x+a-1)$ one has
+\begin{equation}\label{eq:period}
+       e(M\eta_a)=
+       \frac{(1-\zeta_N^a)^{N+1}}{N^N(x)_a}\,Z_a .
+\end{equation}
+Hence the $\eta_a$ form a basis of $V_{\dR}$ over $K$, and $e$
+is nonzero on each Betti eigenline.
+\end{prop}
+
+\begin{proof}
+With $t_s=1-\sum_{j=1}^Nt_j$, the substitution $t_j=x_j^N$ gives
+\[
+  \int_\Delta\omega_a
+   =\frac{1}{N^N}\int_{\substack{t_1,\ldots,t_N>0\\
+                         t_1+\cdots+t_N<1}}
+          \prod_{j=1}^{N+1}t_j^{x-1}\,dt_1\cdots dt_N .
+\]
+Successively merging two variables into their sum and the ratio
+of one variable to that sum evaluates the simplex integral. At each step with
+exponents $x$ and $jx$, the ratio contributes the beta integral
+$\mathrm B(x,jx)$ and the sum has exponent $(j+1)x-1$.
+All integrals converge since $x>0$. Thus \cite[(5.12.1)]{DLMF} gives
+\[
+ \prod_{j=1}^{N}\mathrm B(x,jx)
+   =\frac{\Gamma(x)^{N+1}}{\Gamma((N+1)x)}
+   =\frac{\Gamma(x)^N}{(x)_a},
+\]
+where $(N+1)x=x+a$. Each difference of translates contributes a
+factor $1-\zeta_N^a$. This proves \eqref{eq:period}. All entries
+are nonzero and comparison respects the eigenspaces, proving the
+remaining assertions.
+\end{proof}
+
+\subsection{An integral normalization}
+The column factors in \eqref{eq:period} vary with $a$. Their
+cyclotomic parts can be removed by one integral operator on the
+Betti space.
+
+\begin{lem}\label{lem:normalize}
+There are an integral Betti functional $e^\circ$ and a de Rham
+basis $(\eta_a^\circ)_{1\le a<N}$ defined over $\Q$ on the rational
+Fermat model such that
+\begin{equation}\label{eq:row}
+               e^\circ(M\eta_a^\circ)=Z_a\qquad(1\le a<N).
+\end{equation}
+\end{lem}
+
+\begin{proof}
+The form \eqref{eq:form} has rational coefficients. On the de Rham
+realization $\sigma_u$ acts semilinearly, carrying the automorphism
+$\xi^*$ to $(\xi^u)^*$ as well as conjugating its coefficient.
+Reindexing the sum defining $P_a$ fixes that projector. The unique
+lift $\eta_a$ therefore descends to $\Q$. On the Betti group
+algebra only the coefficients were conjugated in \eqref{eq:V}.
+
+Define
+\[
+ B(T)=\sum_{j=0}^{N-1}(N-1-j)T^j,\qquad
+ (1-T)B(T)=N-\sum_{j=0}^{N-1}T^j .
+\]
+Since $\zeta_N^a\ne1$, we have
+$B(\zeta_N^a)=N/(1-\zeta_N^a)$. Now set
+\[
+ e^\circ=e\circ B(\rho_1^*)^{N+1},\qquad
+ \eta_a^\circ=\frac{(a/N)_a}{N}\,\eta_a .
+\]
+The first operation preserves the integral lattice, and the second
+uses rational scalars. Substituting in \eqref{eq:period} cancels the
+factor $(1-\zeta_N^a)^{N+1}$ and all powers of $N$.
+\end{proof}
+
+\section{Frobenius, monodromy and the period field}\label{sec:frob}
+
+\subsection{Eigenvalues at a split prime}
+Choose a rational prime $p\equiv1\bmod N$ and a place $\mathfrak p$
+of $K$ above it. Then $p$ is odd, $p\nmid N$, and the residue field
+is $\F_p$. Put $c=(p-1)/N$. Reduction identifies $\mu_N(K)$ with
+$\mu_N(\F_p)$. Let $\chi\colon\F_p^\times\to\mu_N(K)$ be the
+character satisfying $\chi(t)\equiv t^c\bmod\mathfrak p$.
+For $\zeta_p=\exp(2\pi i/p)$ put
+\begin{equation}\label{eq:lambda}
+   G_a=\sum_{t\in\F_p^\times}\chi(t)^a\zeta_p^t,\qquad
+   \lambda_a=(-1)^N G_a^N .
+\end{equation}
+We use geometric Frobenius, acting on cohomology by pullback
+under the $p$-power map on the special fibre.
+
+\begin{prop}[Eigenvalues]\label{prop:jacobi}
+On the $\theta_a$-line of $V_2\otimes\overline{\Q}_2$, geometric
+Frobenius at $\mathfrak p$ acts by the image of $\lambda_a\in K^\times$.
+Moreover $\lambda_a$ is an algebraic integer and
+$\lambda_a\overline{\lambda_a}=p^N$.
+\end{prop}
+
+\begin{proof}
+We include the character calculation to fix the Frobenius convention.
+The model is smooth and proper at $\mathfrak p$. By proper smooth base
+change and the Lefschetz fixed point formula
+\cite[Theorems~20.4 and~25.1]{Etale}, we may compute the alternating
+trace of $\xi^*\Fr_{\mathfrak p}$ by counting fixed points of
+$\xi\circ\Fr_p$ on the geometric special fibre. Here $\Fr_p$ raises
+coordinates to the $p$-th power. Its differential vanishes, so every
+fixed point has multiplicity one.
+
+On the affine open with all coordinates nonzero, the fixed point
+conditions are $t_j=x_j^N\in\F_p^\times$, $\sum_jt_j=1$, and
+$\xi_j\chi(t_j)=1$. For each such tuple of $t_j$ with sum one,
+the number of lifts satisfying the fixed point equations is
+\[
+       \prod_{j=1}^{s}\ \sum_{l=0}^{N-1}(\xi_j\chi(t_j))^l .
+\]
+The count on a stratum with $x_j=0$ is independent of $\xi_j$,
+and the count at infinity is invariant under the diagonal subgroup.
+Thus the coefficient of $\theta_a$ in the fixed point count is
+\[
+        J_a=\sum_{\substack{t_1,\ldots,t_s\in\F_p^\times\\
+                            t_1+\cdots+t_s=1}}
+                    \prod_{j=1}^s\chi(t_j)^a .
+\]
+Only degree $N$ contributes to this coefficient. By Lemma~\ref{lem:dim}
+the eigenvalue is $(-1)^N J_a$.
+
+Expand $G_a^s$ and group the terms by $t_1+\cdots+t_s$. The zero
+sum contributes nothing, since simultaneous scaling acts through
+the nontrivial character $\chi^{as}=\chi^a$. For a nonzero sum
+$t$, divide all coordinates by $t$. The result is $G_a^s=J_aG_a$.
+Finally
+\[
+ |G_a|^2=\sum_{z\in\F_p^\times}\chi(z)^a
+               \sum_{y\in\F_p^\times}\zeta_p^{(z-1)y}
+        =\sum_{z\in\F_p^\times}\chi(z)^a
+               \bigl(p\one_{\{z=1\}}-1\bigr)=p .
+\]
+Thus $J_a=G_a^N$, and its defining sum lies in $\mathcal O_K$.
+\end{proof}
+
+\begin{prop}[Valuations]\label{prop:valuation}
+Normalize $v_{\mathfrak p}(p)=1$. For every $u\in U_N$ one has
+\begin{equation}\label{eq:valuation}
+       v_{\mathfrak p}(\sigma_u\lambda_a)=N-[ua]_N=h_a(u).
+\end{equation}
+\end{prop}
+
+\begin{proof}
+Extend the valuation to $K(\zeta_p)$ and put $\varpi=\zeta_p-1$.
+Since $p$ splits completely in $K$, the shifted $p$-th cyclotomic
+polynomial is Eisenstein at $\mathfrak p$. Thus
+$v_{\mathfrak p}(\varpi)=1/(p-1)$ and integral elements of $K$
+have integral valuation. For $1\le b<N$ expand
+\[
+   G_b=\sum_{j=0}^{p-1} A_j\varpi^j,\qquad
+   A_j=\sum_{t=1}^{p-1}\chi(t)^b\binom{t}{j}\in\mathcal O_K.
+\]
+Set $j_0=p-1-cb$. For $j<j_0$ the polynomial
+$t^{cb}\binom{t}{j}$ over $\F_p$ has all its degrees strictly
+between $0$ and $p-1$. Its sum over $\F_p^\times$ vanishes.
+At $j=j_0$ its top term gives $A_{j_0}\equiv-1/j_0!\bmod\mathfrak p$.
+Thus terms of smaller index have valuation at least $1$, the term
+of index $j_0$ has valuation $j_0/(p-1)<1$, and all later terms
+have larger valuation. This unique minimum gives
+$v_{\mathfrak p}(G_b)=1-b/N$. Extend $\sigma_u$ by fixing
+$\zeta_p$, using the coprimality of $N$ and $p$. It sends $G_a$
+to $G_{[ua]_N}$. Equation~\eqref{eq:lambda} gives the claim.
+\end{proof}
+
+\begin{cor}\label{cor:sep}
+If two Laurent monomials in the $\lambda_a$ have distinct weights
+when $\lambda_a$ is assigned weight $h_a$, their values remain
+distinct after every common positive power.
+\end{cor}
+\begin{proof}
+By \eqref{eq:valuation}, some conjugate of their ratio has nonzero
+valuation. The ratio is therefore not a root of unity.
+\end{proof}
+
+\begin{lem}\label{lem:operator}
+There is an operator $\Phi\in\Z[\rho_1^*]$ on $V_B$ which preserves
+the intersection lattice and acts on the $a$-line by $\lambda_a$.
+On $V_2$ the same group algebra element acts as geometric Frobenius
+at $\mathfrak p$.
+\end{lem}
+\begin{proof}
+For a tuple $\mathbf t$ in the sum defining $J_a$, choose
+$0\le j(\mathbf t)<N$ by
+$\zeta_N^{j(\mathbf t)}=\prod_i\chi(t_i)$. Then
+\[
+     \Phi=(-1)^N\sum_{\mathbf t}(\rho_1^*)^{j(\mathbf t)}
+\]
+has the stated eigenvalues in both realizations by
+Proposition~\ref{prop:jacobi}. The automorphism $\rho_1$ acts
+integrally on Betti cohomology.
+\end{proof}
+
+\subsection{The character lattice of the connected group}
+In coordinates along the Betti eigenlines over $K$, define
+\begin{equation}\label{eq:torus}
+ \LiN=\left\{m\in\Z^{N-1}:\ \sum_a m_a h_a=0\right\},\qquad
+ T_N=\{x\in\Gm^{N-1}: x^m=1\text{ for all }m\in\LiN\}.
+\end{equation}
+The lattice $\LiN$ is saturated, being the kernel of a map to the
+free abelian group $\Z^{U_N}$. Thus the quotient
+$\Z^{N-1}/\LiN$ is free, and it is the character group of $T_N$
+over $K$. Its rank is $r_N$ by Proposition~\ref{prop:upper}.
+The torus descends to $\Q$ in the rational Betti basis. Indeed
+coefficient conjugation permutes the lines by $a\mapsto[ua]_N$,
+and $h_{[ua]_N}(v)=h_a(uv)$ shows that the permutation preserves
+$\LiN$.
+
+\begin{thm}[Connected monodromy]\label{thm:torus}
+Let $G_N$ be the identity component of the Zariski closure of
+the image of $\Gal(\overline K/K)$ on $V_2$. Under Betti--\'etale
+comparison,
+\[
+       G_N=(T_N)_{\Q_2},\qquad \dim G_N=1+\varphi(N)/2 .
+\]
+The same equality holds over every finite extension of $K$.
+If $w_K=|\mu(K)|$ is the number of roots of unity in $K$, then
+$\Phi^{w_K}\in T_N(\Q)$ and its nonnegative powers are Zariski
+dense in $T_N$.
+\end{thm}
+
+\begin{proof}
+The Galois image commutes with $A$ and hence acts diagonally after
+scalar extension. Write $\lambda^m=\prod_a\lambda_a^{m_a}$. For
+every split prime as above we claim
+\[
+       (\lambda^m)^{w_K}=1\quad\Longleftrightarrow\quad m\in\LiN .
+\]
+The forward implication follows from \eqref{eq:valuation}.
+Conversely, let $m\in\LiN$. The same formula gives valuation zero
+at every place above $p$. At places away from $p$, each $\lambda_a$
+is a unit by Proposition~\ref{prop:jacobi}. Hence $\lambda^m$ is a
+unit of $K$. Adding the weight relations at $u$ and $-u$ gives
+$N\sum_a m_a=0$. All conjugates of $\lambda^m$ therefore have
+absolute value one. The monic integral polynomials with roots
+$\sigma((\lambda^m)^j)$, for $\sigma\in\Gal(K/\Q)$ and $j$ fixed,
+have uniformly bounded coefficients as $j$ varies. Only finitely
+many powers can occur. This proves the claim.
+
+Let $H$ denote the full Zariski closure. For $m\in\LiN$ the character
+$x\mapsto x^{w_Km}$ is trivial on all good Frobenius elements of
+residue degree one. These suffice by Chebotarev
+\cite[Theorem~8.31]{ANT}. Indeed, in each finite Galois quotient over
+$K$ a specified conjugacy class occurs with positive density, whereas
+prime ideals of residue degree greater than one have density zero.
+Outside the primes dividing $2N$, residue degree one in $K$ means
+$p\equiv1\bmod N$. Passing from arithmetic to geometric Frobenius
+inverts the classes and preserves this conclusion. By continuity
+the character is trivial on the Galois image and hence on $H$.
+Its unpowered character $x^m$ is trivial on $H^\circ$, since a
+connected group has trivial image in the finite group $\mu_{w_K}$.
+This proves $G_N\subseteq(T_N)_{\Q_2}$.
+
+For the reverse inclusion fix just one such prime. The claim and
+Lemma~\ref{lem:operator} put $\Phi^{w_K}$ in $T_N(\Q)$.
+Distinct characters of $T_N$ have distinct values there.
+If a regular function on the split torus vanishes on the nonnegative
+powers, write it as a finite linear combination of distinct characters
+$\psi_1,\ldots,\psi_m$. Its coefficients are annihilated by the
+Vandermonde matrix with nodes $\psi_i(\Phi^{w_K})$ and exponents
+$0,\ldots,m-1$. All coefficients vanish, proving density over $\C$ and
+$\overline{\Q}_2$. The same powers occur in the $2$-adic image, so
+$H$ contains $(T_N)_{\Q_2}$. Connectedness gives equality with
+$H^\circ$.
+
+For a finite extension, some positive power of the chosen Frobenius
+lift lies in its Galois subgroup. Corollary~\ref{cor:sep} keeps
+the character values distinct on that power of $\Phi^{w_K}$.
+The same density argument applies.
+\end{proof}
+
+\subsection{The period matrix and the proof of the main results}\label{sec:proof}
+
+To compare the field of periods with the character lattice we use
+the following elementary description of a translate of $T_N$.
+All algebraic loci below are Zariski closures over $\kbar$ inside
+the indicated general linear group or torus.
+
+\begin{lem}\label{lem:translate}
+The point $Z=(Z_1,\ldots,Z_{N-1})$ lies in a translate $cT_N$
+in diagonal coordinates, with $c\in(\kbar^\times)^{N-1}$.
+\end{lem}
+\begin{proof}
+For $m\in\LiN$ the monomial $Z^m$ has weight zero, so it belongs to
+$\kbar^\times$ by Proposition~\ref{prop:upper}. Extend a basis of
+$\LiN$ to a basis of $\Z^{N-1}$, using saturation. Assign the value
+$Z^m$ to each basis element of $\LiN$ and the value one to the added
+elements. This defines a homomorphism $\Z^{N-1}\to\kbar^\times$,
+hence evaluation at a point $c$ of the diagonal torus. Then
+$(Z/c)^m=1$ for all $m\in\LiN$.
+\end{proof}
+
+\begin{prop}[Period field and equivalent dimension bound]\label{prop:matrix}
+In the basis of Lemma~\ref{lem:normalize} and any rational Betti
+basis there is a matrix $B\in\GL_{N-1}(K)$ such that
+\begin{equation}\label{eq:matrix}
+ M=B\diag(Z_1,\ldots,Z_{N-1}),\qquad
+ \kbar(M^{-1})=\kbar(M)=\kbar(Z_1,\ldots,Z_{N-1}).
+\end{equation}
+The following are equivalent.
+\begin{enumerate}
+\item The equality \eqref{eq:LR} holds.
+\item The algebraic locus of $M$ is the translate
+      $T_N B\diag(c)$, with $c$ as in Lemma~\ref{lem:translate}.
+\item $\trdeg_{\kbar}\kbar(M^{-1})\geq\dim G_N$.
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+On the $K$-line $P_a(V_B\otimes_\Q K)$ there is a unique vector
+$b_a$ satisfying $e^\circ(b_a)=1$. Comparison respects the action
+of $A$, so $M\eta_a^\circ$ is a multiple of $b_a$.
+Equation~\eqref{eq:row} identifies the multiple as $Z_a$.
+The columns $b_a$ form the required matrix $B$.
+
+Every entry of $M$ belongs to $\kbar(Z_1,\ldots,Z_{N-1})$.
+Conversely, applying $e^\circ$ to the columns recovers the $Z_a$.
+The inverse entries are rational functions of the entries, in both
+directions. This proves \eqref{eq:matrix}. Each $\gamma_a$ is
+algebraic over $\kbar(Z_1,\ldots,Z_{N-1})$. Reflection gives
+\[
+   \pi=\gamma_a\gamma_{N-a}\sin(\pi a/N)
+\]
+with algebraic sine. Hence $\kbar(M)$ and $K_N$ have the same
+transcendence degree.
+
+In the rational Betti basis the diagonal action is conjugated by
+$B$. Thus Lemma~\ref{lem:translate} puts $M$ in $T_N B\diag(c)$.
+This translate is irreducible of dimension $r_N$ by
+Theorem~\ref{thm:torus}. The dimension of the algebraic locus of
+$M$ equals the transcendence degree of its entry field, since the
+coordinate ring of the locus is the image of evaluation at $M$.
+A proper closed subset of the translate has smaller dimension.
+This proves the equivalence of the three assertions.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:reduction}]
+The projector \eqref{eq:V} gives the summand. Lemmas~\ref{lem:dim}
+and~\ref{lem:normalize} give its rank and integral functional.
+Theorem~\ref{thm:torus} and Proposition~\ref{prop:matrix} give the
+group and the equivalence.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+We check the presentation required in
+\cite[\OAIlink{42}{\S8.1}]{OAI}. The base is a number field point.
+The variety $X_N/K$ is smooth and projective, and $P$ is a rational
+linear combination of pullbacks by $K$-automorphisms. Its image in
+Betti cohomology is a rational sub-Hodge structure. The de Rham
+projector is algebraic and preserves the filtration, with horizontality
+automatic at a point. The \'etale projector commutes with the
+arithmetic Galois action. Both comparisons intertwine the pullbacks
+and therefore the projectors. These data present $V_N$ compatibly
+in the three realizations.
+
+The comparison $c_N$ of \cite[\OAIlink{41}{Theorem~7.3}]{OAI} runs
+from Betti to de Rham coordinates, so $c_N=M^{-1}$. Applying the
+dimension bound of that theorem to $V_N$ gives
+\begin{equation}\label{eq:conclusion}
+ \begin{aligned}
+   r_N=\dim G_N
+   &\leq \trdeg_{\kbar}\kbar(c_N)\\
+   &=\trdeg_{\kbar}\kbar(Z_1,\ldots,Z_{N-1})\\
+   &=\trdeg_{\kbar}K_N\leq r_N .
+ \end{aligned}
+\end{equation}
+The equalities use Theorem~\ref{thm:torus} and
+Proposition~\ref{prop:matrix}. The final inequality is
+Proposition~\ref{prop:upper}. This proves \eqref{eq:LR}.
+Corollary~\ref{cor:power} gives the rank and independence statements,
+and Proposition~\ref{prop:ideal} gives the relation ideal.
+
+Finally take a finite list of rational arguments away from the poles.
+The recurrence $\Gamma(x+1)=x\Gamma(x)$ reduces positive integers
+to factorials and every other entry to a nonzero rational multiple
+of a value with argument in $(0,1)$. Take a common denominator
+$N>2$, replacing it by a multiple if necessary. All the resulting
+fractions occur at level $N$. Restricting the equal-weight argument
+to these coordinates and undoing the rational rescalings gives
+the assertion for the original list.
+\end{proof}
+
+\section*{Formal verification}
+The accompanying Lean~4.33.0 file \texttt{LRBridge.lean} uses
+Mathlib~4.33.0. Its 44 theorems, including four independent scalar
+inequalities, are checked without \texttt{sorry}.
+The proofs cover the iterated beta calculation, the scalar
+normalization of Lemma~\ref{lem:normalize}, the character rank
+calculation from odd spanning, and the field identities in
+\eqref{eq:matrix}. The theorem \texttt{matrix\_iff} verifies the
+equivalence of parts (1) and (3) of Proposition~\ref{prop:matrix}.
+The theorem \texttt{conditional\_full\_grid} takes the period bound
+as an explicit hypothesis and proves the dimension formula and
+algebraic independence of the selected powers.
+
+The inputs to these two statements are the odd spanning and power
+relations of Section~\ref{sec:weights}, the algebraic lines and
+period row of Section~\ref{sec:fermat} for an invertible comparison,
+and the identification of the group dimension with the character
+rank in Theorem~\ref{thm:torus}. The geometric and arithmetic
+arguments establishing these inputs are given in the text.
+
+\section*{Acknowledgments}
+The author designed the project and directed the research.
+GPT-6.3 Astra assisted with the mathematical derivations and the
+examination of intermediate arguments.
+
+\begin{thebibliography}{99}
+
+\bibitem{ABP}
+G.~W. Anderson, W.~D. Brownawell and M.~A. Papanikolas,
+\href{https://annals.math.princeton.edu/2004/160-1/p06}{Determination
+of the algebraic relations among special $\Gamma$-values in positive
+characteristic}, \emph{Ann. of Math.} (2) \textbf{160} (2004),
+237--313. \href{https://annals.math.princeton.edu/wp-content/uploads/annals-v160-n1-p06.pdf\#page=7}{\S1.4.3}.
+
+\bibitem{Deligne}
+P.~Deligne, notes by J.~S. Milne,
+\href{https://www.jmilne.org/math/Documents/Deligne82.pdf\#page=44}{Hodge
+cycles on abelian varieties}, in \emph{Hodge Cycles, Motives, and
+Shimura Varieties}, Lecture Notes in Math. \textbf{900}, Springer,
+Berlin, 1982, 9--100. Revised online text, 2018.
+
+\bibitem{ANT}
+J.~S. Milne,
+\href{https://www.jmilne.org/math/CourseNotes/ANT.pdf\#page=149}{\emph{Algebraic
+Number Theory}}, version 3.08, 2020.
+
+\bibitem{Etale}
+J.~S. Milne,
+\href{https://www.jmilne.org/math/CourseNotes/LEC.pdf}{\emph{Lectures
+on \'Etale Cohomology}}, version 2.21, 2013.
+
+\bibitem{DLMF}
+National Institute of Standards and Technology,
+\emph{Digital Library of Mathematical Functions},
+\href{https://dlmf.nist.gov/5.5}{\S5.5},
+\href{https://dlmf.nist.gov/5.12}{\S5.12} and
+\href{https://dlmf.nist.gov/25.15}{\S25.15}.
+
+\bibitem{OAI}
+OpenAI,
+\OAIlink{1}{\emph{Monodromy and algebraic relations among periods}},
+preprint, December 9, 2026.
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/README.md}{December 11 edition}.
+
+\bibitem{OY}
+N.~Otsubo and T.~Yamazaki,
+\href{https://arxiv.org/pdf/2402.06072v3\#page=2}{Motivic Gauss and
+Jacobi sums}, \href{https://arxiv.org/abs/2402.06072v3}{arXiv:2402.06072v3}
+(2025).
+
+\end{thebibliography}
+\end{document}
