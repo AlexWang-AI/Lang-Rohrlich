@@ -16,7 +16,7 @@ The range $1\leq a<N$ includes every divisor of $N$ greater than one as a reduce
 **Theorem 1.2** assumes the dimension bound of [Theorem 7.3 in *Monodromy and algebraic relations among periods*](https://raw.githubusercontent.com/openai/math/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf#page=41) for this summand. It gives
 
 $$
-\operatorname{trdeg}_{\overline{\mathbb Q}}
+\mathrm{trdeg}_{\overline{\mathbb Q}}
 \overline{\mathbb Q}\bigl(\pi,\Gamma(1/N),\ldots,\Gamma((N-1)/N)\bigr)
 =1+\frac{\varphi(N)}2.
 $$
