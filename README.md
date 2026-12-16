@@ -3,7 +3,7 @@
 **Ziqian Wang** · Xiamen University · [ORCID 0009-0008-0082-2502](https://orcid.org/0009-0008-0082-2502)  
 [37520232205033@stu.xmu.edu.cn](mailto:37520232205033@stu.xmu.edu.cn) · [480267967@qq.com](mailto:480267967@qq.com)
 
-[Read the paper](Lang-Rohrlich.pdf) · [LaTeX source](Lang-Rohrlich.tex) · [Abstract](abstract.txt) · [Lean proofs](lean/LRBridge.lean) · [Verification output](lean/verification.txt)
+[Read the paper](Lang-Rohrlich.pdf) · [LaTeX source](Lang-Rohrlich.tex) · [Abstract](abstract.txt) · [Lean proofs](lean/LRBridge.lean) · [Supplementary algebra](lean/README.md) · [Verification output](lean/verification.txt)
 
 ## Main results
 
@@ -50,6 +50,8 @@ lake env lean -DwarningAsError=true LRBridge.lean
 
 The project pins Lean 4.33.0 and [Mathlib db584cd6](https://github.com/leanprover-community/mathlib4/tree/db584cd6d46c92f209a44c0f1c829460d327499d).
 The [formalization guide](lean/README.md) lists the mathematical inputs. The Lean file checks the scalar, linear algebra and field arguments, including the conditional implications in `matrix_iff` and `conditional_full_grid`. The paper supplies the geometric constructions and the Galois group identification. The external bound appears as the explicit parameter `hP73`.
+
+The Lean directory also contains three independently checked algebra files. `CoprimeDensity.lean` and `FinitePowerObstruction.lean` cover the finite residue obstruction used in the reduced-numerator analysis. `JacobiCore.lean` adapts Mathlib's proved Gauss/Jacobi identities. These files leave the geometric Frobenius correspondence and the Stickelberger valuation theorem as explicit external mathematics.
 
 ## Acknowledgments
 

@@ -58,3 +58,14 @@ LangRohrlich.conditional_full_grid {n : ℕ} [NeZero n] (hn : 2 < n) (ho : OddSp
 'LangRohrlich.rank_budget_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
 
 exit code 0
+
+Additional files verified on 2026-12-17 with the same Lean 4.33.0 and
+Mathlib commit:
+
+cd lean
+lake env lean -DwarningAsError=true CoprimeDensity.lean
+lake env lean -DwarningAsError=true JacobiCore.lean
+lake env lean -DwarningAsError=true FinitePowerObstruction.lean
+
+All three commands exited with code 0. The source package pins the same public
+Mathlib revision in lakefile.toml and lake-manifest.json.

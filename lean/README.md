@@ -40,6 +40,14 @@ The grid contains every numerator $1\le a<N$. The coefficient field `Qbar` is th
 
 The paper establishes the odd distribution statement, geometric realization, and arithmetic group identification by classical arguments. The formalization covers the equivalence of the dimension statements and the resulting independence theorem. The locus formulation and the relation ideal are proved in the text.
 
+## Supplementary algebra files
+
+- `CoprimeDensity.lean` proves the mod-3 finite obstruction used for the reduced-numerator counterexample.
+- `FinitePowerObstruction.lean` packages the same argument for an arbitrary finite residue modulus and gives the mod-3 instance.
+- `JacobiCore.lean` adapts Mathlib's proved Gauss/Jacobi identities to the notation used by the paper. It does not formalize the geometric Frobenius correspondence or the Stickelberger valuation theorem.
+
+These files are deliberately independent of the external interfaces `hP73`, `AlgebraicLines`, `PeriodRow` and `hgroup`. They compile with the same Lean and Mathlib revisions as `LRBridge.lean`.
+
 ## Contact
 
 Ziqian Wang, Xiamen University · [ORCID](https://orcid.org/0009-0008-0082-2502)  
